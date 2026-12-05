@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaDownloader - Download Reels, Photos & Videos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;min-height:100vh}
+header{padding:20px;text-align:center}
+.logo{font-size:28px;font-weight:900}
+.logo span{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag{color:#aaa;margin-top:5px;font-size:14px}
+.box{max-width:520px;margin:20px auto;padding:20px}
+.card{background:#1c1c1c;border-radius:20px;padding:20px;border:1px solid #333}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:15px;outline:none}
+button{width:100%;margin-top:12px;padding:15px;border:none;border-radius:12px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.result{margin-top:15px;display:none;background:#111;border-radius:12px;padding:12px;text-align:center}
+.result video,.result img{width:100%;border-radius:12px}
+.download{display:block;margin-top:10px;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:800}
+.how{margin-top:20px;background:#1c1c1c;border-radius:16px;padding:16px;font-size:14px;line-height:1.8;color:#ccc}
+.how b{color:#fff}
+footer{text-align:center;color:#666;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="logo">Insta<span>Downloader</span></div><div class="tag">Download Reels, Videos & Photos in HD - Free & No Login</div></header>
+<div class="box">
+<div class="card">
+<input id="link" placeholder="Paste Instagram Link Here... e.g. https://instagram.com/reel/...">
+<button onclick="download()">DOWNLOAD NOW ⬇️</button>
+<div id="res" class="result"></div>
+<p style="text-align:center;color:#777;font-size:12px;margin-top:10px">Paste link > Download > Enjoy - 100% Free</p>
+</div>
+<div class="how">
+<b>How To Download? - 3 Easy Steps:</b><br>
+1. Instagram App Khol Ke Reel Pe Share Dabao<br>
+2. Copy Link Dabao<br>
+3. Yaha Paste Karke Download Dabao
+</div>
+</div>
+<footer>© 2026 InstaDownloader - Made for You</footer>
+<script>
+async function download(){
+let url=document.getElementById('link').value.trim();
+let box=document.getElementById('res');
+if(!url||!url.includes('instagram.com')){alert('Pehle sahi Instagram link paste karo!');return;}
+box.style.display='block'; box.innerHTML='Loading... Please Wait... ⏳';
+try{
+let api='https://api.allorigins.win/raw?url='+encodeURIComponent('https://instagram-downloader-download-instagram-videos-stories.p.rapidapi.com/index?url='+url);
+let r=await fetch('https://ddinstagram.bhandaripro.com/api?url='+encodeURIComponent(url));
+let d=await r.json();
+let media=d.url||d.link||d.video||'';
+if(!media){ box.innerHTML='Is link se video nahi mila. Private account ka video nahi hoga. Public Reel try karo.'; return;}
+let isVideo=media.includes('.mp4');
+box.innerHTML=(isVideo?`<video controls src="${media}"></video>`:`<img src="${media}">`)+`<a class="download" href="${media}" target="_blank" download>⬇️ DOWNLOAD HD VIDEO</a>`;
+}catch(e){ box.innerHTML='Server busy hai, 1 min baad fir try karo. Ya dusra link try karo.'; }
+}
+</script>
+</body>
+</html>
